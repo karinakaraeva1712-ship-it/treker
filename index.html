@@ -415,6 +415,7 @@
       <button class="chip" type="button" data-filter="mfr">МФР <span class="cnt"></span></button>
       <button class="chip" type="button" data-filter="bands">С резинкой <span class="cnt"></span></button>
       <button class="chip" type="button" data-filter="dumbbells">С гантелями <span class="cnt"></span></button>
+      <button class="chip" type="button" data-filter="speech">Речь <span class="cnt"></span></button>
     </div>
 
     <article class="ex">
@@ -1314,6 +1315,50 @@
       <p class="hint" style="margin:14px 0 0"><b>Техника важнее веса.</b> Спина прямая в тягах и наклонах, колени не заваливаются внутрь в приседе,
         поясница прижата к полу в жиме. Если тянет поясницу — вес велик или спина круглая.
         Разборные гантели удобны тем, что шаг всего 1,25–2,5 кг: именно такими шагами и растут веса у новичка.</p>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-bottom:10px">Речь и дикция — 15 минут</h2>
+      <p class="hint" style="margin:0 0 12px">Зачем: чёткая речь нужна и на встречах с командой, и в голосовых, и в записях.
+        Блок короткий — можно делать утром или за 10 минут до важного звонка.</p>
+      <table class="week">
+        <tbody>
+          <tr><td>2 мин</td><td>Дыхание животом — вдох на 4 счёта, выдох на 6–8, 5 циклов</td></tr>
+          <tr><td>3 мин</td><td>Артикуляция — «часики», «качели», «лошадка», «трубочка-улыбка» по 10 раз</td></tr>
+          <tr><td>2 мин</td><td>Взрывные согласные — бак-пак, дом-том, гад-кат — по 10 раз с усилием</td></tr>
+          <tr><td>3 мин</td><td>Скороговорки — три штуки, сначала по слогам, потом в темпе</td></tr>
+          <tr><td>3 мин</td><td>Чтение вслух — один абзац с утрированной артикуляцией</td></tr>
+          <tr><td>2 мин</td><td>Пауза и темп — тот же абзац, но с паузой на каждой точке</td></tr>
+        </tbody>
+      </table>
+
+      <div class="ex-grid" style="grid-template-columns:1fr">
+        <div class="ex-panel">
+          <svg viewBox="0 0 300 170" role="img" aria-label="Дыхание животом: на вдохе живот округляется, плечи не поднимаются">
+            <line class="ground" x1="40" y1="160" x2="260" y2="160"/>
+            <g class="body thin">
+              <line x1="150" y1="42" x2="150" y2="96"/>
+              <line x1="150" y1="96" x2="138" y2="128"/>
+              <line x1="138" y1="128" x2="136" y2="158"/>
+              <line x1="150" y1="96" x2="162" y2="128"/>
+              <line x1="162" y1="128" x2="164" y2="158"/>
+              <line x1="150" y1="52" x2="132" y2="84"/>
+              <line x1="132" y1="84" x2="128" y2="112"/>
+            </g>
+            <ellipse class="guide" cx="152" cy="94" rx="19" ry="14"/>
+            <path class="arrow" d="M172 94 L200 94"/>
+            <path class="arrowhead" d="M196 89 l9 5 -9 5 z"/>
+            <circle class="head" cx="150" cy="30" r="11"/>
+            <text class="lbl" x="212" y="98">вдох</text>
+          </svg>
+          <div class="cap">Дыхание животом</div>
+        </div>
+      </div>
+
+      <p class="hint" style="margin:14px 0 0"><b>Три правила:</b> в тренировке артикулируй <b>вдвое сильнее</b>, чем в жизни — тогда в обычной речи станет чисто само.
+        Скороговорки — сначала медленно и по слогам, скорость последней: главное не темп, а что ни один звук не съедается.
+        Полезно смотреть в зеркало: видно, что именно не работает. Скороговорки для разминки:
+        «Карл у Клары украл кораллы», «Шла Саша по шоссе», «Тридцать три корабля лавировали».</p>
     </section>
 
     <section class="card">
@@ -2451,9 +2496,10 @@
       else if(t.indexOf("МФР") > -1) el.setAttribute("data-cat", "mfr");
       else if(t.indexOf("с резинкой") > -1) el.setAttribute("data-cat", "bands");
       else if(t.indexOf("с гантелями") > -1) el.setAttribute("data-cat", "dumbbells");
+      else if(t.indexOf("Речь и дикция") > -1) el.setAttribute("data-cat", "speech");
     });
 
-    var counts = {all:0, func:0, back:0, stretch:0, mfr:0, bands:0, dumbbells:0};
+    var counts = {all:0, func:0, back:0, stretch:0, mfr:0, bands:0, dumbbells:0, speech:0};
     root.querySelectorAll("[data-cat]").forEach(function(el){
       var c = el.getAttribute("data-cat");
       if(counts[c] !== undefined){ counts[c]++; counts.all++; }
